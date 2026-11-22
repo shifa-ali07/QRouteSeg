@@ -1,0 +1,38 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+*.secret
+# Generated data and artifacts
+.git/
+__pycache__/
+*.py[cod]
+*.log
+logs/
+runs/
+wandb/
+outputs/
+checkpoints/
+datasets/
+dataset/
+data/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.tar
+*.zip
+*.npy
+*.npz
+*.pkl
+# Developer artifacts
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+*.bak*
+*.backup*

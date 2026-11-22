@@ -1,0 +1,15 @@
+# Core packages; versions must be matched to the selected InternVL3 / CUDA environment.
+torch
+torchvision
+transformers
+peft
+accelerate
+deepspeed
+sentencepiece
+einops
+numpy
+scipy
+Pillow
+opencv-python
+pycocotools
+bitsandbytes
