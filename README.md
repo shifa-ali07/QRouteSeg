@@ -1,8 +1,27 @@
-# InternVL3 + Mixture-of-Depths for Efficient Reasoning Segmentation
+<div align="center">
 
-Research implementation exploring **dynamic token routing in SAM ViT-H** for reasoning segmentation, pairing **InternVL3-8B-Instruct** with the Segment Anything Model. The model uses a LISA-style `[SEG]` token-to-mask interface while examining **vanilla Mixture-of-Depths (MoD)** and **query-aware routing**, with LoRA adaptation.
+# QRouteSeg: Query-Conditioned Dynamic Token Routing for Efficient Reasoning Segmentation
 
-> **Research code release:** This is a cleaned source-code snapshot of the supplied project. No trained model weights or datasets are bundled. The project has not been executed end-to-end in this release environment. Configuration and package compatibility may need adjustment on your GPU cluster.
+**InternVL3 + SAM ViT-H with Mixture-of-Depths token routing**
+
+[Qualitative Results](#qualitative-results) | [Architecture](#architecture) | [Setup](#setup) | [Training](#training-example) | [Evaluation](#evaluation-and-reproducibility) | [Credits](#credit-and-licensing)
+
+</div>
+
+## Qualitative Results
+
+Reasoning segmentation identifies an object from an **implicit natural-language description** and predicts its segmentation mask. The examples below show outputs supplied from QRouteSeg experiments; these are **qualitative visualizations**, not numerical accuracy or latency comparisons.
+
+| Reasoning query | Model inference output |
+| :--- | :--- |
+| **Document storage**<br><br>“In an organized workspace, one might have a designated area to store important documents and files. What piece of furniture in the picture could be used for this purpose?”<br><br>**Target:** red filing cabinet / drawer unit | <img src="assets/filing_cabinet_inference.png" alt="Five inference visualizations highlighting the red filing cabinet" width="580"> |
+| **Protecting eyes underwater**<br><br>“something that protects the woman's eyes from getting wet”<br><br>**Target:** swimmer's protective goggles | <img src="assets/snorkeler_capacity_comparison.png" alt="Inference across MoD capacities 0.3, 0.5, 0.7, 0.8, 0.9 with predicted segmentation masks below" width="580"> |
+
+**MoD capacity comparison (second example).** From left to right, capacities are **0.3, 0.5, 0.7, 0.8 and 0.9**. Each input visualization is paired with its predicted binary mask underneath (white = foreground). The filing cabinet figure contains five views but does not show capacity labels or separate binary masks.
+
+> **Note:** These images illustrate the model's predictions. Quantitative comparisons should use evaluation metrics and matched compute measurements; do not interpret the pictures alone as evidence of improved performance.
+
+---
 
 ## Architecture
 
@@ -12,6 +31,12 @@ Research implementation exploring **dynamic token routing in SAM ViT-H** for rea
 4. SAM's mask decoder predicts a segmentation mask with the learned prompt.
 
 This follows the **reasoning-segmentation paradigm of LISA**, but uses an InternVL3 backbone and experiments with token-routing inside SAM. It is not an official LISA release.
+
+## Dense baseline architecture
+
+![Dense baseline architecture: SAM image encoder and InternVL3 language-guided segmentation pipeline](assets/dense_baseline_architecture.png)
+
+**Dense baseline (without MoD routing).** The input image is processed by SAM ViT-H to produce dense image embeddings. In parallel, InternVL3 processes the image and natural-language query. A hidden state corresponding to the `[SEG]` token provides a segmentation prompt for the SAM mask decoder, which predicts the target mask. The diagram is a **dense baseline** illustration and should not be interpreted as showing the MoD routers; the routing variants are implemented in the source code.
 
 ## Repository layout
 
