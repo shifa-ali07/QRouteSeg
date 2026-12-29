@@ -13,62 +13,63 @@
 
 ## Qualitative Results
 
-QRouteSeg predicts a segmentation mask from an implicit natural-language description.
+QRouteSeg predicts segmentation masks from implicit natural-language queries. The columns show routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9, followed by ground truth (GT) where available. Red overlays appear above their corresponding binary masks wherever both are available. These examples illustrate qualitative behavior rather than numerical accuracy or measured compute savings.
 
-### Example 1: Skating Trainer
+### Skating Trainer
 
-In this example from the ReasonSeg validation set, the model must identify the person most likely to be the girl's trainer.
-
-<p align="center">
-  <img src="assets/qrouteseg/trainer-overlays-masks.png" width="100%" alt="Skating scene with five predictions and the ground truth in red across the top. Each overlay has its matching black-and-white mask directly underneath.">
-</p>
-<p align="center"><em>The first five columns show routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. The last column shows the ground truth (GT). Red highlights the selected region in the top row. White marks the same region in the masks below.</em></p>
-
-[Original photograph](assets/qrouteseg/trainer-input.jpg) · [Full-resolution binary comparison](assets/qrouteseg/trainer-masks.png) · [ReasonSeg annotation](https://huggingface.co/datasets/fcxfcx/ReasonSeg/blob/main/val/107574647_0269b8ec6b_o.json)
-
-### Example 2: Dental Examination Chair
-
-**Query:** “What is the place where the patient lies down to receive examination in this image? Please output segmentation mask.”
+**Query:** the person who is most likely to be the girl's trainer.
 
 <p align="center">
-  <img src="assets/qrouteseg/dental-chair-qualitative.png" width="100%" alt="Dental examination chair predictions at routing capacities 30%, 50%, 70%, 80% and 90%, with red overlays above binary masks.">
+  <img src="assets/qrouteseg/trainer-overlays-masks.png" width="100%" alt="Skating Trainer segmentation comparison">
 </p>
 
-<p align="center"><em>From left to right: routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. The top row shows red prediction overlays; the bottom row shows corresponding binary masks. Ground truth is not included in this figure.</em></p>
+### Dental Examination Chair
 
-The predictions consistently identify the dental chair, although the lowest capacity also selects parts of the surrounding equipment. These visualizations are qualitative and do not establish numerical accuracy or compute savings.
-
-### Example 3: Natural Shade and Shelter
-
-**Query:** “In a rural landscape, what objects in the picture could provide shade and shelter for animals or humans? Please output segmentation mask.”
+**Query:** the place where the patient lies down to receive examination.
 
 <p align="center">
-  <img src="assets/qrouteseg/forest-qualitative.png" width="100%" alt="Forest segmentation predictions at routing capacities 30%, 50%, 70%, 80% and 90%, with red overlays above corresponding binary masks.">
+  <img src="assets/qrouteseg/dental-chair-qualitative.png" width="100%" alt="Dental Examination Chair segmentation comparison">
 </p>
 
-<p align="center"><em>From left to right: routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. Red overlays are shown in the top row and corresponding binary masks in the bottom row. Ground truth is not included in this figure.</em></p>
+*GT not supplied.*
 
-The model identifies the tree-covered regions as potential sources of shade and shelter. At 30% capacity, the prediction contains more fragmented regions and isolated foreground selections; the higher-capacity predictions show more continuous forest boundaries. These observations are qualitative and do not establish accuracy against ground truth.
+### Natural Shade and Shelter
 
-### More reasoning queries
+**Query:** objects that could provide shade and shelter for animals or humans.
 
-| Original image | Reasoning query | Prediction |
-| :---: | :--- | :---: |
-| <img src="assets/qrouteseg/drawers-input.jpg" alt="A chest of drawers covered in printed pages" width="220"> | **Document storage**<br><br>“In an organized workspace, one might have a designated area to store important documents and files. What piece of furniture in the picture could be used for this purpose?” | <img src="assets/qrouteseg/drawers-output.png" alt="Red overlay on the drawer unit" width="220"><br>Chest of drawers |
-| <img src="assets/qrouteseg/goggles-input.jpg" alt="A swimmer wearing a snorkeling mask" width="220"> | **Eye protection**<br><br>“something that protects the woman's eyes from getting wet” | <img src="assets/qrouteseg/goggles-output.png" alt="Red overlay on the swimmer’s snorkeling mask" width="220"><br>Snorkeling mask |
+<p align="center">
+  <img src="assets/qrouteseg/forest-qualitative.png" width="100%" alt="Natural Shade and Shelter segmentation comparison">
+</p>
 
-<details>
-<summary><strong>View all five predictions for each query</strong></summary>
+*GT not supplied.*
 
-**Document storage.** The five predictions appear in their original order, followed by the ground truth (GT). The source figure has no capacity labels or separate binary masks. The GT overlay uses the existing annotation recolored in red.
+### Fighter Identification
 
-![Five red prediction overlays for the drawer unit followed by the red ground-truth overlay.](assets/qrouteseg/drawers-comparison.png)
+**Query:** the man who seems to lose in this image.
 
-**Eye protection.** The first five columns show predictions at capacities 0.3, 0.5, 0.7, 0.8 and 0.9. The last column shows the ground truth. Each red overlay appears above its binary mask.
+<p align="center">
+  <img src="assets/qrouteseg/fighter-qualitative.png" width="100%" alt="Fighter Identification segmentation comparison">
+</p>
 
-![Five predictions followed by ground truth for the snorkeling mask, each shown as a red overlay above a black-and-white mask.](assets/qrouteseg/goggles-comparison.png)
+*GT not supplied.*
 
-</details>
+### Document Storage
+
+**Query:** What piece of furniture could be used to store important documents and files?
+
+<p align="center">
+  <img src="assets/qrouteseg/drawers-comparison.png" width="100%" alt="Document Storage segmentation comparison">
+</p>
+
+*The existing source figure contains overlays only; capacity labels and separate binary masks are unavailable.*
+
+### Eye Protection
+
+**Query:** something that protects the woman's eyes from getting wet
+
+<p align="center">
+  <img src="assets/qrouteseg/goggles-comparison.png" width="100%" alt="Eye Protection segmentation comparison">
+</p>
 
 ## Architecture
 
