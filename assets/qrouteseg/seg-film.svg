@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="418" viewBox="0 0 1160 418" role="img" aria-labelledby="name detail">
+<title id="name">QRouteSeg with SEG-FiLM conditioning</title>
+<desc id="detail">InternVL3 processes the image and query. The projected segmentation embedding conditions the SAM token routers and prompt encoder. The mask decoder fuses prompt and image features.</desc>
+<defs><marker id="forward" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#435674"/></marker>
+<marker id="condition" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#007567"/></marker></defs>
+<rect width="1160" height="418" rx="18" fill="#f6f8fc"/>
+<g font-family="Inter, Arial, sans-serif" fill="#172845">
+<text x="34" y="46" font-weight="700" font-size="26">How a query guides SAM</text>
+<text x="1127" y="44" text-anchor="end" font-weight="700" letter-spacing="1.5" fill="#007567" font-size="15">QROUTESEG  /  SEG-FiLM</text>
+<g fill="none" stroke="#435674" stroke-width="2.4" marker-end="url(#forward)">
+<path d="M159 128H211"/><path d="M159 290H211"/><path d="M159 290H182V155H211"/>
+<path d="M391 128H444"/><path d="M657 128H713"/><path d="M804 171V207H949"/>
+<path d="M391 290H444"/><path d="M894 290H926V248H949"/></g>
+<path d="M550 171V234" stroke="#007567" stroke-width="2.8" marker-end="url(#condition)"/>
+<text x="565" y="209" font-size="17" font-weight="600" fill="#007567">Query conditioning</text>
+<rect x="32" y="100" width="127" height="56" rx="12" stroke="#b8c5da" stroke-width="1.5" fill="white"/>
+<text x="95.5" y="135" text-anchor="middle" fill="#172845" font-size="20" font-weight="700">Query</text>
+
+<rect x="32" y="262" width="127" height="56" rx="12" stroke="#b8c5da" stroke-width="1.5" fill="white"/>
+<text x="95.5" y="297" text-anchor="middle" fill="#172845" font-size="20" font-weight="700">Image</text>
+
+<rect x="216" y="85" width="175" height="86" rx="12" stroke="#aab7ec" stroke-width="1.5" fill="#e9edff"/>
+<text x="303.5" y="123" text-anchor="middle" fill="#172845" font-size="20" font-weight="700">InternVL3</text>
+<text x="303.5" y="149" text-anchor="middle" fill="#172845" font-size="17">Image + text</text>
+<rect x="449" y="85" width="208" height="86" rx="12" stroke="#85bfaf" stroke-width="1.5" fill="#dcf5ee"/>
+<text x="553" y="123" text-anchor="middle" fill="#065c52" font-size="20" font-weight="700">[SEG] projection</text>
+<text x="553" y="149" text-anchor="middle" fill="#065c52" font-size="17">256 dimensions</text>
+<rect x="718" y="85" width="176" height="86" rx="12" stroke="#aab7ec" stroke-width="1.5" fill="#e9edff"/>
+<text x="806" y="123" text-anchor="middle" fill="#172845" font-size="20" font-weight="700">SAM prompt</text>
+<text x="806" y="149" text-anchor="middle" fill="#172845" font-size="17">encoder</text>
+<rect x="216" y="247" width="175" height="86" rx="12" stroke="#aab7ec" stroke-width="1.5" fill="#e9edff"/>
+<text x="303.5" y="285" text-anchor="middle" fill="#172845" font-size="20" font-weight="700">Dense SAM</text>
+<text x="303.5" y="311" text-anchor="middle" fill="#172845" font-size="17">Early blocks</text>
+<rect x="449" y="239" width="445" height="102" rx="12" stroke="#85bfaf" stroke-width="1.5" fill="#dcf5ee"/>
+<text x="671.5" y="285" text-anchor="middle" fill="#065c52" font-size="20" font-weight="700">Routed SAM blocks</text>
+<text x="671.5" y="311" text-anchor="middle" fill="#065c52" font-size="17">Update selected tokens and retain the rest</text>
+<rect x="954" y="168" width="173" height="114" rx="12" stroke="#182e50" stroke-width="1.5" fill="#182e50"/>
+<text x="1040.5" y="220" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Mask decoder</text>
+<text x="1040.5" y="246" text-anchor="middle" fill="#fff" font-size="17">Output mask</text>
+<path d="M32 365H1127" stroke="#d6deea"/><text x="32" y="396" font-size="18" fill="#425370">Each routed block scores the current patches again. A patch skipped in one block can be selected in the next.</text>
+</g></svg>
