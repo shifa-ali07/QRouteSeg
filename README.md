@@ -18,12 +18,6 @@ QRouteSeg predicts a segmentation mask from an implicit natural-language descrip
 <p align="center">
   <img src="assets/qrouteseg/trainer-overlays-masks.png" width="100%" alt="Skating scene with five predictions and the ground truth in red across the top. Each overlay has its matching black-and-white mask directly underneath.">
 </p>
-#### Example: Dental Examination Chair
-
-**Query:** What is the place where the patient lies
-down to receive examination in this image?
-
-![Dental Chair Segmentation](assets/dental-chair-qualitative.png)
 
 <p align="center"><em>The first five columns show routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. The last column shows the ground truth (GT). Red highlights the selected region in the top row. White marks the same region in the masks below.</em></p>
 
