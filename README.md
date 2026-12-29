@@ -13,15 +13,42 @@
 
 ## Qualitative Results
 
-QRouteSeg predicts a segmentation mask from an implicit natural-language description. In this example from the ReasonSeg validation set, the model must identify the person most likely to be the girl's trainer.
+QRouteSeg predicts a segmentation mask from an implicit natural-language description.
+
+### Example 1: Skating Trainer
+
+In this example from the ReasonSeg validation set, the model must identify the person most likely to be the girl's trainer.
 
 <p align="center">
   <img src="assets/qrouteseg/trainer-overlays-masks.png" width="100%" alt="Skating scene with five predictions and the ground truth in red across the top. Each overlay has its matching black-and-white mask directly underneath.">
 </p>
-
 <p align="center"><em>The first five columns show routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. The last column shows the ground truth (GT). Red highlights the selected region in the top row. White marks the same region in the masks below.</em></p>
 
 [Original photograph](assets/qrouteseg/trainer-input.jpg) · [Full-resolution binary comparison](assets/qrouteseg/trainer-masks.png) · [ReasonSeg annotation](https://huggingface.co/datasets/fcxfcx/ReasonSeg/blob/main/val/107574647_0269b8ec6b_o.json)
+
+### Example 2: Dental Examination Chair
+
+**Query:** “What is the place where the patient lies down to receive examination in this image? Please output segmentation mask.”
+
+<p align="center">
+  <img src="assets/qrouteseg/dental-chair-qualitative.png" width="100%" alt="Dental examination chair predictions at routing capacities 30%, 50%, 70%, 80% and 90%, with red overlays above binary masks.">
+</p>
+
+<p align="center"><em>From left to right: routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. The top row shows red prediction overlays; the bottom row shows corresponding binary masks. Ground truth is not included in this figure.</em></p>
+
+The predictions consistently identify the dental chair, although the lowest capacity also selects parts of the surrounding equipment. These visualizations are qualitative and do not establish numerical accuracy or compute savings.
+
+### Example 3: Natural Shade and Shelter
+
+**Query:** “In a rural landscape, what objects in the picture could provide shade and shelter for animals or humans? Please output segmentation mask.”
+
+<p align="center">
+  <img src="assets/qrouteseg/forest-qualitative.png" width="100%" alt="Forest segmentation predictions at routing capacities 30%, 50%, 70%, 80% and 90%, with red overlays above corresponding binary masks.">
+</p>
+
+<p align="center"><em>From left to right: routing capacities 0.3, 0.5, 0.7, 0.8 and 0.9. Red overlays are shown in the top row and corresponding binary masks in the bottom row. Ground truth is not included in this figure.</em></p>
+
+The model identifies the tree-covered regions as potential sources of shade and shelter. At 30% capacity, the prediction contains more fragmented regions and isolated foreground selections; the higher-capacity predictions show more continuous forest boundaries. These observations are qualitative and do not establish accuracy against ground truth.
 
 ### More reasoning queries
 
