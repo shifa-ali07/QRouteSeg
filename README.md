@@ -10,7 +10,19 @@
 
 ## Qualitative Results
 
-Reasoning segmentation identifies an object from an **implicit natural-language description** and predicts its segmentation mask. The examples below show outputs supplied from QRouteSeg experiments; these are **qualitative visualizations**, not numerical accuracy or latency comparisons.
+QRouteSeg predicts segmentation masks from implicit natural-language
+descriptions. The following example illustrates how segmentation
+predictions vary across different routing capacities.
+
+<p align="center">
+  <img src="assets/qrouteseg/trainer-masks.png" width="100%">
+</p>
+
+<p align="center">
+  <em>Qualitative comparison across routing capacities
+  (0.3, 0.5, 0.7, 0.8 and 0.9) and ground truth (GT)
+  on the ReasonSeg validation set.</em>
+</p>
 
 | Reasoning query | Model inference output |
 | :--- | :--- |
