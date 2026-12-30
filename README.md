@@ -3,13 +3,33 @@
 <p align="center">InternVL3 · SAM ViT-H · Mixture-of-Depths</p>
 
 <p align="center">
-  <a href="#qualitative-results">Qualitative Results</a> ·
   <a href="#architecture">Architecture</a> ·
+  <a href="#qualitative-results">Qualitative Results</a> ·
+  <a href="#quantitative-results">Quantitative Results</a> ·
+  <a href="#repository-layout">Repository Layout</a> ·
   <a href="#setup">Setup</a> ·
   <a href="#training-example">Training</a> ·
   <a href="#evaluation-and-reproducibility">Evaluation</a> ·
   <a href="#credit-and-licensing">Credits</a>
 </p>
+
+## Architecture
+
+QRouteSeg uses a multimodal segmentation embedding to guide both image-token routing in the SAM encoder and the final mask prediction.
+
+### Dense Baseline Architecture
+
+![Dense baseline architecture](assets/qrouteseg/dense-baseline.webp)
+
+InternVL3 processes the input image and natural-language query to produce a `[SEG]` token. Its hidden representation is projected into the SAM prompt space and used to condition mask prediction. In the dense baseline, SAM ViT processes every image token through the encoder.
+
+### SEG-Conditioned Mixture-of-Depths
+
+![SEG-conditioned Mixture-of-Depths in SAM ViT](assets/qrouteseg/seg-conditioned-mod.webp)
+
+QRouteSeg inserts query-conditioned MoD routers into configurable SAM ViT encoder blocks. Each router uses the projected segmentation embedding to score image tokens, selecting the highest-scoring tokens for self-attention and MLP computation with LoRA adapters. The remaining tokens bypass computation, and the two groups are recombined in their original spatial order before the next block. SAM's mask decoder combines the resulting image features with the segmentation prompt to predict the requested region.
+
+Routing capacity controls the fraction of tokens selected in each routed block. It does not by itself determine the total FLOPs or end-to-end inference latency.
 
 ## Qualitative Results
 
@@ -71,23 +91,9 @@ QRouteSeg predicts segmentation masks from implicit natural-language queries. Th
   <img src="assets/qrouteseg/goggles-comparison.png" width="100%" alt="Eye Protection segmentation comparison">
 </p>
 
-## Architecture
+## Quantitative Results
 
-QRouteSeg uses a multimodal segmentation embedding to guide both image-token routing in the SAM encoder and the final mask prediction.
-
-### Dense Baseline Architecture
-
-![Dense baseline architecture](assets/qrouteseg/dense-baseline.webp)
-
-InternVL3 processes the input image and natural-language query to produce a `[SEG]` token. Its hidden representation is projected into the SAM prompt space and used to condition mask prediction. In the dense baseline, SAM ViT processes every image token through the encoder.
-
-### SEG-Conditioned Mixture-of-Depths
-
-![SEG-conditioned Mixture-of-Depths in SAM ViT](assets/qrouteseg/seg-conditioned-mod.webp)
-
-QRouteSeg inserts query-conditioned MoD routers into configurable SAM ViT encoder blocks. Each router uses the projected segmentation embedding to score image tokens, selecting the highest-scoring tokens for self-attention and MLP computation with LoRA adapters. The remaining tokens bypass computation, and the two groups are recombined in their original spatial order before the next block. SAM's mask decoder combines the resulting image features with the segmentation prompt to predict the requested region.
-
-Routing capacity controls the fraction of tokens selected in each routed block. It does not by itself determine the total FLOPs or end-to-end inference latency.
+Quantitative evaluation results will be added once finalized.
 
 ## Repository layout
 
