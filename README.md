@@ -73,25 +73,21 @@ QRouteSeg predicts segmentation masks from implicit natural-language queries. Th
 
 ## Architecture
 
-QRouteSeg uses the same query representation to guide **which image tokens SAM updates** and **which region its mask decoder segments**.
+QRouteSeg uses a multimodal segmentation embedding to guide both image-token routing in the SAM encoder and the final mask prediction.
 
-![InternVL3 processes the image and query. The projected segmentation embedding conditions the SAM token routers and prompt encoder. The mask decoder combines the resulting features.](assets/qrouteseg/seg-film.svg)
+### Dense Baseline Architecture
 
-1. **Encode the query.** InternVL3 processes the image and text. A learned projection maps the hidden state at `[SEG]` into SAM’s prompt space.
-2. **Score image tokens.** In SEG-FiLM mode, the projected query scales and shifts the features that each router uses to score the image tokens.
-3. **Update selected tokens.** Each routed SAM block updates its highest-scoring tokens. The remaining tokens keep their previous features and can be selected in a later block.
-4. **Decode the mask.** SAM combines the image features with the segmentation prompt to predict the target region.
+![Dense baseline architecture](assets/qrouteseg/dense-baseline.webp)
 
-**Routing capacity** sets the fraction of tokens selected in each routed block. For example, at a capacity of 0.5, a block selects 2,048 of the 4,096 tokens on a 64 × 64 grid. The selected positions can change across blocks. Capacity alone does not determine the FLOPs or latency of the entire model.
+InternVL3 processes the input image and natural-language query to produce a `[SEG]` token. Its hidden representation is projected into the SAM prompt space and used to condition mask prediction. In the dense baseline, SAM ViT processes every image token through the encoder.
 
-<details>
-<summary><strong>Dense baseline architecture</strong></summary>
+### SEG-Conditioned Mixture-of-Depths
 
-![The dense SAM image encoder and InternVL3 process the image in parallel. The mask decoder uses the projected segmentation prompt and dense image features.](assets/dense_baseline_architecture.png)
+![SEG-conditioned Mixture-of-Depths in SAM ViT](assets/qrouteseg/seg-conditioned-mod.webp)
 
-In the dense baseline, every SAM encoder block processes all image tokens. InternVL3 still supplies the segmentation prompt to the mask decoder.
+QRouteSeg inserts query-conditioned MoD routers into configurable SAM ViT encoder blocks. Each router uses the projected segmentation embedding to score image tokens, selecting the highest-scoring tokens for self-attention and MLP computation with LoRA adapters. The remaining tokens bypass computation, and the two groups are recombined in their original spatial order before the next block. SAM's mask decoder combines the resulting image features with the segmentation prompt to predict the requested region.
 
-</details>
+Routing capacity controls the fraction of tokens selected in each routed block. It does not by itself determine the total FLOPs or end-to-end inference latency.
 
 ## Repository layout
 
